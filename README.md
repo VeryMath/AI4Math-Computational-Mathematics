@@ -18,6 +18,10 @@ mathematical invariant computation.
   <a href="https://github.com/VeryMath/AI4Math-Computational-Mathematics"><img alt="GitHub stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Computational-Mathematics?style=social"></a>
 </p>
 
+## Changelog
+
+- **2026-12-10** — Improved automatic tuning candidate selection and result verification, with a regression test using the recorded Boyd Lasso trials. [#9](https://github.com/VeryMath/AI4Math-Computational-Mathematics/pull/9)
+
 ## What This Repository Is
 
 This repository is the AI4Math home for computational mathematics skills. It

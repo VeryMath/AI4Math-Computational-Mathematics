@@ -60,3 +60,9 @@ The helper writes `tuning_results.csv` and `best_parameters.json`. Codex should 
 5. Run only the approved tuning scope, optionally using `experiment_runner.py --require-approval tuning_plan`.
 6. Save `tuning_results.csv`, `best_parameters.json`, `tuning.log`, and any figures.
 7. Write `tuning/TUNING_SUMMARY.md` with best parameters, metric evidence, failed trials, and whether the result changes the reproduction conclusion.
+
+## Candidate acceptance
+
+Declare the ranking metric, direction, required verification flags, numeric comparisons and tie-breakers before running. The optional Python helper reads these from `tuning.selection` in the parameter-space YAML. `feasibility_threshold` defaults to 1e-4 and requires all three generic residual fields; set it to null only when explicit task-specific numeric comparisons are supplied. Missing/nonfinite metrics or failed checks exclude a trial. If none qualify, write `selection_status: no_valid_candidate`. Use a fresh output directory for each run and bind the result to the CSV digest.
+
+For the Boyd Lasso example, use `primary_metric: iterations`, `direction: minimize`, `feasibility_threshold: null`, `required_flags: [valid, primal_satisfied, dual_satisfied, objective_close]`, `tie_breakers: [final_objective, elapsed_seconds, rho]`, and comparisons `[{field: r_norm, operator: lt, other_field: eps_pri}, {field: s_norm, operator: lt, other_field: eps_dual}, {field: final_objective, operator: within, target: 17.2693553575, tolerance: 0.1}]`.

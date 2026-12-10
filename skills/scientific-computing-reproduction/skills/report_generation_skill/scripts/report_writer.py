@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import hashlib
 import platform
 import subprocess
 import sys
@@ -120,7 +121,19 @@ def write_reports(run: Path | str) -> list[Path]:
     tuning_rows = []
     tuning_csv = _first_existing(tuning_dir / "tuning_results.csv", run / "tuning_results.csv")
     if tuning_csv:
-        tuning_rows = list(csv.DictReader(tuning_csv.open()))
+        with tuning_csv.open(newline="") as handle:
+            tuning_rows = list(csv.DictReader(handle))
+    selection_status = best.get("selection_status", "incomplete") if best else "incomplete"
+    if selection_status == "best_valid_trial":
+        same_run = (
+            tuning_csv is not None and best_path is not None
+            and tuning_csv.parent == best_path.parent
+            and best.get("results_sha256") == hashlib.sha256(tuning_csv.read_bytes()).hexdigest()
+        )
+        if not same_run:
+            selection_status = "incomplete"
+    selection_report = (json.dumps(best, indent=2) if selection_status == "best_valid_trial"
+                        else "No verified best candidate is available; status: " + selection_status)
     figures = sorted((run / "figures").glob("*.svg")) if (run / "figures").exists() else []
     figure_links = "\n".join(f"![{path.stem}](figures/{path.name})" for path in figures)
     executions = _read_jsonl(run / "execution_log.jsonl")
@@ -157,11 +170,11 @@ Propose tuning only after the human approves a `tuning/tuning_plan.md`.
 """,
     }
 
-    if tuning_rows:
+    if tuning_rows or best_path:
         reports["tuning/TUNING_SUMMARY.md"] = f"""# Tuning Summary
 
 ## Status
-{{status}}
+{selection_status}
 
 ## Budget
 {{budget}}
@@ -171,7 +184,7 @@ Propose tuning only after the human approves a `tuning/tuning_plan.md`.
 
 ## Best Parameters
 ```
-{json.dumps(best, indent=2)}
+{selection_report}
 ```
 
 ## Baseline vs Best
