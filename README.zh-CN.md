@@ -17,6 +17,10 @@
   <a href="https://github.com/VeryMath/AI4Math-Computational-Mathematics"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Computational-Mathematics?style=social"></a>
 </p>
 
+## 更新记录
+
+- **2026-12-10** — 完善自动调参候选筛选与结果验证，增加基于 Boyd Lasso 原有记录的回归测试。 [#9](https://github.com/VeryMath/AI4Math-Computational-Mathematics/pull/9)
+
 ## 这个仓库是什么
 
 这个仓库是 AI4Math 计算数学方向的技能入口，收集用于把数学对象、方程、数据或论文片段转成可复核计算表示和可复现实验证据的技能包。
