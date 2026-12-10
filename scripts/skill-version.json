@@ -1,0 +1,28 @@
+{
+  "repository": "VeryMath/AI4Math-Computational-Mathematics",
+  "ref": "main",
+  "skills": {
+    "SKILL.md": ".",
+    "skills/invariant-computation/SKILL.md": "skills/invariant-computation",
+    "skills/least-squares/SKILL.md": "skills/least-squares",
+    "skills/scientific-computing-reproduction/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/algorithm_discovery_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/auto_tuning_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/computational_math_domain_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/computational_math_reproduction_workflow_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/continuous_optimization_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/environment_deployment_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/failure_diagnosis_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/human_review_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/matlab_environment_setup_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/matlab_runtime_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/repo_reproduction_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/report_generation_skill/SKILL.md": "skills/scientific-computing-reproduction",
+    "skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md": "skills/scientific-computing-reproduction"
+  },
+  "dependencies": {},
+  "readmes": [
+    "README.md",
+    "README.zh-CN.md"
+  ]
+}
