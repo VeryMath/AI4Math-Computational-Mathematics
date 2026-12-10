@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import hashlib
 import subprocess
 import sys
 import time
@@ -39,9 +40,12 @@ def run_experiments(
     require_approval: str | None = None,
     auto_approve_low_risk: bool = False,
 ) -> list[dict]:
-    source = Path(source)
-    out = Path(out)
+    source = Path(source).resolve()
+    out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if any((out / name).exists() for name in ("tuning_results.csv", "best_parameters.json", "trial_logs")):
+        raise FileExistsError("Use a new run directory; existing tuning evidence must be preserved")
+    (out / "best_parameters.json").write_text(json.dumps({"selection_status": "incomplete"}))
     log_path = out / "tuning.log"
     log_path.write_text(
         f"source={source}\nparam_space={param_space_file}\nbudget={budget}\nmethod={method or 'auto'}\n"
@@ -63,6 +67,10 @@ def run_experiments(
     space = load_parameter_space(param_space_file)
     settings = _load_task_settings(Path(param_space_file))
     method = method or settings.get("tuning", {}).get("method", "random_search")
+    selection = settings.get("tuning", {}).get("selection")
+    if not isinstance(selection, dict) or "primary_metric" not in selection:
+        raise ValueError("tuning.selection must declare primary_metric and validation rules")
+    choose_best([], **selection)
     experiments = generate_grid(space, budget) if method == "grid_search" else generate_random(space, budget, random_seed=0)
 
     rows: list[dict] = []
@@ -93,7 +101,9 @@ def run_experiments(
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
-    best = choose_best(rows)
+    best = choose_best(rows, **selection)
+    best = {**best, "selection_status": "best_valid_trial" if best else "no_valid_candidate",
+            "results_sha256": hashlib.sha256((out / "tuning_results.csv").read_bytes()).hexdigest()}
     (out / "best_parameters.json").write_text(json.dumps(best, indent=2))
     with log_path.open("a") as handle:
         handle.write(f"best_parameters={json.dumps(best, sort_keys=True)}\n")
