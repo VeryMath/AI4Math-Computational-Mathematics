@@ -100,20 +100,15 @@ writetable(T, fullfile(tuningDir, 'tuning_results.csv'));
 
 validRows = T(T.valid, :);
 if isempty(validRows)
-    successRows = T(strcmp(T.status, "success"), :);
-    if isempty(successRows)
-        best = T(1, :);
-        selectionStatus = "no_successful_trials";
-    else
-        best = sortrows(successRows, {'iterations', 'final_objective', 'elapsed_seconds', 'rho'});
-        best = best(1, :);
-        selectionStatus = "best_success_without_valid_objective_constraint";
-    end
-else
-    best = sortrows(validRows, {'iterations', 'final_objective', 'elapsed_seconds', 'rho'});
-    best = best(1, :);
-    selectionStatus = "best_valid_trial";
+    result = struct('selection_status', "no_valid_candidate");
+    jsonText = jsonencode(result, PrettyPrint=true);
+    write_text(fullfile(tuningDir, 'best_parameters.json'), jsonText);
+    fprintf(fid, '%s\n', jsonText);
+    error('No valid trial satisfies the approved tuning criteria.');
 end
+best = sortrows(validRows, {'iterations', 'final_objective', 'elapsed_seconds', 'rho'});
+best = best(1, :);
+selectionStatus = "best_valid_trial";
 
 bestStruct = struct();
 bestStruct.selection_status = selectionStatus;
