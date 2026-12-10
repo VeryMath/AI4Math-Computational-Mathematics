@@ -17,6 +17,10 @@
   <a href="https://github.com/VeryMath/AI4Math-Computational-Mathematics"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Computational-Mathematics?style=social"></a>
 </p>
 
+## 更新记录
+
+- **2026-12-10** — 增加基于 Git Tree SHA 的 Skill 版本检查、本地修改保护、科研任务版本记录及持续集成验证。
+
 ## 这个仓库是什么
 
 这个仓库是 AI4Math 计算数学方向的技能入口，收集用于把数学对象、方程、数据或论文片段转成可复核计算表示和可复现实验证据的技能包。
@@ -116,3 +120,8 @@ AI4Math-Computational-Mathematics/
 ## 安全边界
 
 不要提交私有数据集、未公开论文片段、求解器凭证、API key、`.env` 文件、生成缓存或大型本地输出。公开示例应注明来源，并确认可以再分发。
+
+
+## Skill 版本维护
+
+保留完整 Git 仓库及原有链接安装方式。使用 Python 3.10+ 和 Git 运行 `scripts/check_skill_version.py`，传入 `--skill` 指定的绝对 SKILL.md 路径和 `--task-dir` 指定的任务记录目录（位于安装仓库之外）。检查仅获取 Git 对象，更新须经用户批准；任务期间固定版本。无 Git 历史的独立副本无法确认来源版本。修改 Skill 时在各根 README 增加日期和一句说明，CI 检查覆盖情况及更新记录。
