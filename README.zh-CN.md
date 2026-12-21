@@ -19,6 +19,8 @@
 
 ## 更新记录
 
+- **2026-12-21** — 补全 NIST Thurber 拟合与 ADMM 停止条件复核，将 JAXopt 限于旧项目复现。
+
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 
 ## 这个仓库是什么
@@ -115,7 +117,13 @@ AI4Math-Computational-Mathematics/
 
 ## 验证
 
-这个仓库没有根级构建步骤。标准 `SKILL.md` 技能包请使用本地 skill validator 验证。
+在仓库根目录使用独立的 Python 3.10+ 环境运行以下检查。
+
+```bash
+python3 -m pip install jsonschema markdown-it-py numpy scipy
+python3 -m unittest discover -s tests -v
+python3 -B scripts/check_skill_version.py --validate
+```
 
 ## 安全边界
 

@@ -5,7 +5,7 @@ description: >-
   regression. Supports ordinary least squares (OLS), weighted least squares
   (WLS), Ridge/Lasso regularization, custom nonlinear curve fitting, constrained
   least squares, MCMC Bayesian fitting, and statistical inference via numpy,
-  scipy, scikit-learn, statsmodels, lmfit, cvxpy, iminuit, nlopt, jaxopt,
+  scipy, scikit-learn, statsmodels, lmfit, cvxpy, iminuit, nlopt,
   and emcee. When no local library is available, searches GitHub for
   open-source fitting code. Uses for regression, trend analysis, curve fitting,
   and parameter estimation.
@@ -60,7 +60,7 @@ If `pinned=true`, use that version and keep it unchanged; repeat this check when
 - [ ] 路径判断：用户给的是数据点/设计矩阵，还是要求从 GitHub 找代码
 - [ ] 数据准备：确保 x, y 为等长 numpy 数组，无 NaN/Inf
 - [ ] 问题识别：判断是线性、多项式、自定义函数、带约束还是贝叶斯拟合
-- [ ] 工具选择：优先使用可用工具（scipy.curve_fit > numpy.linalg.lstsq > numpy.polyfit > scikit-learn > lmfit > cvxpy > iminuit > nlopt > jaxopt > emcee > statsmodels > GitHub 搜索）
+- [ ] 根据问题类型和已安装的依赖选择拟合工具，参见下方工具表。
 - [ ] 拟合执行：调用相应函数，捕获可能异常
 - [ ] 结果验证：计算残差、R^2，可视化检查拟合效果
 
@@ -232,17 +232,13 @@ import cvxpy as cvx                 # Apache 2.0, 凸优化约束拟合
 import iminuit                      # MIT, CERN Minuit 非线性优化
 import nlopt                        # LGPL, 非线性优化库（多算法）
 
-# JAX 生态（自动微分 + 优化）
-import jax                          # Apache 2.0, 自动微分
-import jaxopt                       # JAX 优化工具
-
 # MCMC 贝叶斯拟合
 import emcee                        # MIT, 仿射不变 MCMC 采样器
 ```
 
 ## 多工具支持
 
-本 skill 支持多种拟合工具。工具优先级：**scipy.curve_fit > numpy.linalg.lstsq > numpy.polyfit > scikit-learn > lmfit > cvxpy > iminuit > nlopt > jaxopt > emcee > statsmodels > GitHub 搜索**。
+线性问题优先使用 `numpy.linalg.lstsq`，非线性曲线拟合优先使用 `scipy.optimize.curve_fit`。涉及约束、正则化或统计推断时，按下方工具表选择方法。
 
 ---
 
@@ -446,7 +442,10 @@ params = opt.optimize(initial_guess)
 支持不等式约束、C/C++/Fortran/Python 多语言绑定、
 NLOPT_LN_BOBYQA（无导数）和 NLOPT_LD_LBFGS（梯度）最常用。
 
-#### jaxopt（JAX 优化，自动微分）
+#### JAXopt 旧项目复现
+
+[JAXopt 已停止维护](https://github.com/google/jaxopt#status)。仅在复现依赖它的旧项目时，
+按照原项目的环境记录固定 Python、JAX、jaxlib 和 JAXopt 版本。新任务不自动选择或安装 JAXopt。
 
 ```python
 import jax.numpy as jnp
@@ -465,11 +464,6 @@ solver = jaxopt.ScipyMinimize(fun=rss, method="L-BFGS-B")
 result = solver.run(init_params=jnp.array([1.0, 1.0, 0.0]))
 print(result.params, result.state.fun_val)
 ```
-
-安装：`pip install jax jaxopt`
-特点：Apache 2.0 许可证、自动微分（无需手写梯度）、
-支持 GPU/TPU 加速、多种优化器（L-BFGS、Gauss-Newton、Levenberg-Marquardt）、
-适合需要梯度的精确拟合和大型参数问题。
 
 ---
 
@@ -534,12 +528,11 @@ for i, name in enumerate(['a', 'b', 'c']):
 | cvxpy | `pip install cvxpy` | Apache 2.0 | 约束拟合 | 线性和凸约束 |
 | iminuit | `pip install iminuit` | MIT | 非线性优化 | Minos 不对称误差 |
 | nlopt | `pip install nlopt` | MIT/LGPL | 多算法优化 | 40+ 算法支持 |
-| jaxopt | `pip install jax jaxopt` | Apache 2.0 | 自动微分优化 | GPU 加速、精确梯度 |
 | emcee | `pip install emcee` | MIT | MCMC 贝叶斯 | 仿射不变、不确定性量化 |
 
-### 自动检测与降级策略
+### 工具选择
 
-Agent 应按以下顺序尝试导入并使用拟合工具：
+按任务选择所需工具，缺少依赖时说明具体原因。
 
 ```
 1. from scipy.optimize import curve_fit → 非线性拟合首选
@@ -550,10 +543,8 @@ Agent 应按以下顺序尝试导入并使用拟合工具：
 6. import cvxpy → 带约束最小二乘
 7. import iminuit → Minuit 非线性优化
 8. import nlopt → 多算法优化
-9. import jaxopt → JAX 自动微分优化
-10. import emcee → MCMC 贝叶斯
-11. import statsmodels → 统计推断
-12. 以上均不可用 → 走路径 C：GitHub 搜索开源代码
+9. import emcee → MCMC 贝叶斯
+10. import statsmodels → 统计推断
 ```
 
 ## 接口速查
@@ -603,7 +594,7 @@ pip install numpy scipy matplotlib scikit-learn
 pip install statsmodels lmfit cvxpy
 
 # 高级优化（选装）
-pip install iminuit nlopt jax jaxopt
+pip install iminuit nlopt
 
 # 贝叶斯（选装）
 pip install emcee corner

@@ -100,6 +100,22 @@ Some configurations converged in fewer iterations but were rejected by the appro
 | 16 | 3.0 | 1.8 | 11 | 17.4779433123 | objective differs from baseline by more than 0.1 |
 | 15 | 3.0 | 1.5 | 13 | 17.4824946493 | objective differs from baseline by more than 0.1 |
 
+## Independent checks
+
+Recompute the three conditions from the numeric columns in [the trial table](tuning_results.csv).
+Use trial 9 as the baseline. All 20 trials pass both residual checks. Only trials
+1–7, 9 and 10 also pass the objective check. Trial 16 takes 11 iterations but
+its objective differs from the baseline by 0.208588.
+
+Check stopping decisions separately with the [baseline iteration history](../results/lasso_history.csv).
+At iteration 13 both residuals exceed their thresholds. At iteration 14 only
+the primal residual passes. Iteration 15 is the first that passes both checks.
+These iteration numbers refer to a single baseline run.
+
+The recorded times for trials 9 and 10 are 0.2201 s and 0.2524 s, respectively.
+This run supports a reduction in iteration count. Estimating a change in
+runtime requires repeated timing measurements.
+
 ## Limitations
 
 - This tuning round only explores a small grid for `rho` and `alpha`.

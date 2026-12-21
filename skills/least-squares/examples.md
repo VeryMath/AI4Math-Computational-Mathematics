@@ -269,9 +269,14 @@ print(f"R² = {r2:.4f}")
 
 ### 问题描述
 
-NIST StRD 级高难度非线性回归。37 组电子迁移率 (y) 与对数密度 (x) 数据，用 7 参数 cubic/cubic 有理函数拟合。该问题的难点：分母可能产生极点、存在局部极小值，常规 `lm` 方法难以收敛。
+用 7 参数有理函数拟合 37 组电子迁移率 (y) 与对数密度 (x) 数据。
+[NIST Thurber](https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/Thurber.dat)
+提供两组初值和参考残差平方和 5642.7082397。用两组初值分别拟合，并根据最终参数独立复算残差。
 
-```
+```python
+import numpy as np
+from scipy.optimize import curve_fit
+
 x = [-3.067, -2.981, -2.921, -2.912, -2.840, -2.797, -2.702, -2.699,
      -2.633, -2.481, -2.363, -2.322,
      -1.501, -1.460, -1.274, -1.212, -1.100, -1.046,
@@ -286,70 +291,33 @@ y = [80.574, 84.248, 87.264, 87.195, 89.076, 89.608, 89.868, 90.101,
      1260.531, 1273.514, 1288.339, 1327.543, 1353.863,
      1414.509, 1425.208, 1421.384, 1442.962, 1464.350, 1468.705,
      1447.894, 1457.628]
-```
-
-### 代码实现
-
-```python
-import numpy as np
-from scipy.optimize import curve_fit
-
-x_data = np.array([...])  # 见上方数据
-y_data = np.array([...])
+x_data = np.asarray(x)
+y_data = np.asarray(y)
 
 def rational_cubic_cubic(x, b1, b2, b3, b4, b5, b6, b7):
     num = b1 + b2*x + b3*x**2 + b4*x**3
     den = 1 + b5*x + b6*x**2 + b7*x**3
     return num / den
 
-# 多组初值 + 多方法尝试（关键策略）
-p0_candidates = [
-    [1288.0, 1000.0,  500.0, 1400.0,  0.5, 0.5, 1.0],
-    [1300.0, 2000.0, 1000.0, 1500.0,  1.0, 1.0, 1.0],
-    [800.0,   100.0,   10.0,  500.0,  0.1, 0.01, 0.01],
-    [1000.0,  500.0,  200.0, 1400.0,  0.5, 0.2, 1.0],
-    [1500.0, 3000.0, 2000.0,  500.0, -1.0, 0.5, 0.5],
+starts = [
+    [1000, 1000, 400, 40, 0.7, 0.3, 0.03],
+    [1300, 1500, 500, 75, 1.0, 0.4, 0.05],
 ]
-
-best_rss = np.inf
-best_result = None
-
-for p0 in p0_candidates:
-    for method in ['lm', 'trf']:
-        try:
-            popt, pcov = curve_fit(rational_cubic_cubic, x_data, y_data,
-                                    p0=p0, method=method,
-                                    maxfev=200000, ftol=1e-12, xtol=1e-12)
-            y_pred = rational_cubic_cubic(x_data, *popt)
-            rss = np.sum((y_data - y_pred)**2)
-            if rss < best_rss:
-                best_rss = rss
-                perr = np.sqrt(np.diag(pcov))
-                best_result = (popt, perr, y_pred, rss, method, p0)
-        except:
-            pass
-
-if best_result is None:
-    # 全局优化 fallback
-    from scipy.optimize import differential_evolution
-
-    def rss_obj(params):
-        pred = rational_cubic_cubic(x_data, *params)
-        return np.sum((y_data - pred)**2)
-
-    result = differential_evolution(rss_obj, [(-5000, 5000)]*7,
-                                     maxiter=5000, polish=True, seed=42)
-    popt = result.x
-    perr = np.full(7, np.nan)
-else:
-    popt, perr, y_pred, rss, method, p0 = best_result
-
-n = len(x_data)
-r2 = 1 - rss / np.sum((y_data - np.mean(y_data))**2)
-print(f"方法: {best_result[4] if best_result else 'differential_evolution'}")
-for i in range(7):
-    print(f"b{i+1} = {popt[i]:.6E} ± {perr[i]:.6E}")
-print(f"R² = {r2:.6f}")
+for p0 in starts:
+    print(f"初值 {p0}")
+    with np.errstate(divide="raise", invalid="raise", over="raise"):
+        popt, pcov = curve_fit(
+            rational_cubic_cubic, x_data, y_data, p0=p0, method="trf",
+            x_scale="jac", max_nfev=10000, ftol=1e-12, xtol=1e-12, gtol=1e-12,
+        )
+        residual = y_data - rational_cubic_cubic(x_data, *popt)
+        rss = residual @ residual
+    if not np.isclose(rss, 5642.7082397, rtol=1e-7, atol=0):
+        raise ValueError(f"RSS 与 NIST 参考值不符，得到 {rss}")
+    r2 = 1 - rss / np.sum((y_data - y_data.mean())**2)
+    for i, error in enumerate(np.sqrt(np.diag(pcov))):
+        print(f"b{i+1} = {popt[i]:.6E} ± {error:.6E}")
+    print(f"RSS = {rss:.7f}, R² = {r2:.6f}")
 ```
 
 ---

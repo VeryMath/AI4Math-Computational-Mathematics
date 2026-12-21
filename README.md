@@ -20,6 +20,8 @@ mathematical invariant computation.
 
 ## Changelog
 
+- **2026-12-21** — Check the NIST Thurber fit and ADMM stopping conditions and reserve JAXopt for existing projects.
+
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 
 ## What This Repository Is
@@ -121,8 +123,13 @@ they are intentionally curated examples.
 
 ## Validation
 
-There is no root build step. Validate changed standard skill packages with the
-local skill validator.
+Use Python 3.10+ in an isolated environment at the repository root.
+
+```bash
+python3 -m pip install jsonschema markdown-it-py numpy scipy
+python3 -m unittest discover -s tests -v
+python3 -B scripts/check_skill_version.py --validate
+```
 
 ## Security and Scope
 

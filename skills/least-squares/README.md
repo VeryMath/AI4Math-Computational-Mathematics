@@ -34,7 +34,7 @@ $$
 pip install numpy scipy matplotlib   # 必装
 ```
 
-支持 **10 种工具**：scipy.curve_fit、numpy.linalg.lstsq、scikit-learn、lmfit、cvxpy、iminuit、nlopt、jaxopt、emcee、statsmodels。无任何工具时自动从 GitHub 搜索开源代码。
+可按任务选择 SciPy、NumPy、scikit-learn、lmfit、CVXPY、iminuit、NLopt、emcee 和 statsmodels。JAXopt 仅用于复现已有项目。
 
 ## 输出格式
 
