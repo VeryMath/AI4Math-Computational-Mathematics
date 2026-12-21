@@ -18,8 +18,8 @@
 </p>
 
 ## 更新记录
-
 - **2026-12-21** — 新增算法翻译、数值线性代数、微分方程求解和[迭代轨迹绘制](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md)。
+
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 
 ## 这个仓库是什么
@@ -110,13 +110,13 @@ skills/scientific-computing-reproduction/SKILL.md
 
 ## 仓库结构
 
+在测试环境中安装 requirements-numerics.txt 所列依赖。运行 `python -m unittest discover -s tests -p test_numerical_examples.py` 验证数值示例。MATLAB 验证方式见[算法翻译](skills/algorithm-to-code/README.zh-CN.md)。
+
 [仓库入口](SKILL.md)按任务选择[技能包](skills/)。链接入口时保留完整仓库，在[版本清单](scripts/skill-version.json)中查看源文件和共享依赖。
 
 包内 examples 只作为公开示例。计算输出、环境缓存和大型生成物不要提交，除非已经明确整理成公开示例。
 
 ## 验证
-
-在测试环境中安装 NumPy、SciPy 和 Matplotlib。运行 `python -m unittest discover -s tests -p test_numerical_examples.py` 验证数值示例。MATLAB 验证方式见[算法翻译](skills/algorithm-to-code/README.zh-CN.md)。
 
 这个仓库没有根级构建步骤。标准 `SKILL.md` 技能包请使用本地 skill validator 验证。
 

@@ -19,8 +19,8 @@ mathematical invariant computation.
 </p>
 
 ## Changelog
-
 - **2026-12-21** — Add algorithm translation, numerical linear algebra, PDE verification and [trajectory plots](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md).
+
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 
 ## What This Repository Is
@@ -114,6 +114,8 @@ skills/scientific-computing-reproduction/SKILL.md
 
 ## Repository Layout
 
+Install `requirements-numerics.txt` in the test environment. Run `python -m unittest discover -s tests -p test_numerical_examples.py` for the numerical examples. The MATLAB check is documented in [algorithm-to-code](skills/algorithm-to-code/README.md).
+
 The [router](SKILL.md) selects a package under [skills](skills/). Keep the full checkout when linking an entrypoint. The [version manifest](scripts/skill-version.json) lists source paths and shared dependencies.
 
 Package-local examples are illustrative fixtures. Computation outputs,
@@ -121,8 +123,6 @@ environment caches, and large generated artifacts should stay outside git unless
 they are intentionally curated examples.
 
 ## Validation
-
-Install NumPy, SciPy and Matplotlib in the test environment. Run `python -m unittest discover -s tests -p test_numerical_examples.py` for the numerical examples. The MATLAB check is documented in [algorithm-to-code](skills/algorithm-to-code/README.md).
 
 There is no root build step. Validate changed standard skill packages with the
 local skill validator.
