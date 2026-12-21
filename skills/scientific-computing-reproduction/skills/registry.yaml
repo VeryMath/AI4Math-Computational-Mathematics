@@ -166,7 +166,7 @@ skills:
     skill_name: visualization-skill
     phase: visualization
     path: visualization_skill
-    description: Create convergence, residual, and tuning figures.
+    description: Plot convergence and tuning data, functions, level sets and iteration paths.
     requires_skills:
       - report_generation_skill
     output_artifacts:

@@ -3,6 +3,9 @@
   "ref": "main",
   "skills": {
     "SKILL.md": ".",
+    "skills/algorithm-to-code/SKILL.md": "skills/algorithm-to-code",
+    "skills/numerical-linear-algebra/SKILL.md": "skills/numerical-linear-algebra",
+    "skills/pde-solver/SKILL.md": "skills/pde-solver",
     "skills/invariant-computation/SKILL.md": "skills/invariant-computation",
     "skills/least-squares/SKILL.md": "skills/least-squares",
     "skills/scientific-computing-reproduction/SKILL.md": "skills/scientific-computing-reproduction",

@@ -18,6 +18,11 @@ Use this repository as a routing layer for computational mathematics workflows.
 
 ## Packages
 
+- [algorithm-to-code](skills/algorithm-to-code/SKILL.md) for translating update equations and verifying traces.
+- [numerical-linear-algebra](skills/numerical-linear-algebra/SKILL.md) for matrix diagnostics.
+- [pde-solver](skills/pde-solver/SKILL.md) for PDE discretization and mesh checks.
+- [Mathematical visualization](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md) for level sets and trajectories.
+
 - `skills/invariant-computation/`: route, compute, and validate algebraic,
   topological, geometric, TDA, and certified numerical invariants. Read its
   `SKILL.md`, README, and references before use.

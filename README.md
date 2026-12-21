@@ -8,7 +8,7 @@ mathematical invariant computation.
 [中文说明](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Skill packages](#skill-packages) · [Installation](#installation) · [Quick start](#quick-start) · [Security model](#security-and-scope)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-3-2ea44f)
+![skills](https://img.shields.io/badge/skills-6-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -20,6 +20,7 @@ mathematical invariant computation.
 
 ## Changelog
 
+- **2026-12-21** — Add algorithm translation, numerical linear algebra, PDE verification and [trajectory plots](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md).
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 
 ## What This Repository Is
@@ -35,6 +36,9 @@ task.
 
 | Package | Use it for | Start here |
 | --- | --- | --- |
+| [algorithm-to-code](skills/algorithm-to-code/) | Translate update equations and compare traces | [ISTA](skills/algorithm-to-code/README.md) |
+| [numerical-linear-algebra](skills/numerical-linear-algebra/) | Estimate numerical rank and solution sensitivity | [SVD](skills/numerical-linear-algebra/README.md) |
+| [pde-solver](skills/pde-solver/) | Verify discretizations under refinement | [Poisson](skills/pde-solver/README.md) |
 | [`invariant-computation`](skills/invariant-computation/) | Route and validate algebraic, topological, geometric, TDA, and certified numerical invariant computations. | [`README`](skills/invariant-computation/README.md) · [`SKILL`](skills/invariant-computation/SKILL.md) |
 | [`least-squares`](skills/least-squares/) | Fit linear, polynomial, nonlinear, regularized, constrained, and Bayesian least-squares models. | [`README`](skills/least-squares/README.md) · [`SKILL`](skills/least-squares/SKILL.md) |
 | [`scientific-computing-reproduction`](skills/scientific-computing-reproduction/) | Reproduce, diagnose, tune, visualize, and report computational mathematics research code with human approval checkpoints. | [`README`](skills/scientific-computing-reproduction/README.md) · [`SKILL`](skills/scientific-computing-reproduction/SKILL.md) |
@@ -49,6 +53,9 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Computational-Mathematics.git
 Branch: main
 Skill paths:
+- skills/algorithm-to-code
+- skills/numerical-linear-algebra
+- skills/pde-solver
 - skills/invariant-computation
 - skills/least-squares
 - skills/scientific-computing-reproduction
@@ -68,6 +75,9 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Computational-Mathematics.git
 cd AI4Math-Computational-Mathematics
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/algorithm-to-code" ~/.codex/skills/algorithm-to-code
+ln -s "$PWD/skills/numerical-linear-algebra" ~/.codex/skills/numerical-linear-algebra
+ln -s "$PWD/skills/pde-solver" ~/.codex/skills/pde-solver
 ln -s "$PWD/skills/invariant-computation" ~/.codex/skills/invariant-computation
 ln -s "$PWD/skills/least-squares" ~/.codex/skills/least-squares
 ln -s "$PWD/skills/scientific-computing-reproduction" ~/.codex/skills/scientific-computing-reproduction
@@ -104,22 +114,15 @@ skills/scientific-computing-reproduction/SKILL.md
 
 ## Repository Layout
 
-```text
-AI4Math-Computational-Mathematics/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-└── skills/
-    ├── invariant-computation/
-    ├── least-squares/
-    └── scientific-computing-reproduction/
-```
+The [router](SKILL.md) selects a package under [skills](skills/). Keep the full checkout when linking an entrypoint. The [version manifest](scripts/skill-version.json) lists source paths and shared dependencies.
 
 Package-local examples are illustrative fixtures. Computation outputs,
 environment caches, and large generated artifacts should stay outside git unless
 they are intentionally curated examples.
 
 ## Validation
+
+Install NumPy, SciPy and Matplotlib in the test environment. Run `python -m unittest discover -s tests -p test_numerical_examples.py` for the numerical examples. The MATLAB check is documented in [algorithm-to-code](skills/algorithm-to-code/README.md).
 
 There is no root build step. Validate changed standard skill packages with the
 local skill validator.

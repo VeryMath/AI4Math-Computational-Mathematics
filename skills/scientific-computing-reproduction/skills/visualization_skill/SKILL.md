@@ -1,6 +1,6 @@
 ---
 name: visualization-skill
-description: This skill should be used when the user asks to plot results, visualize convergence, generate charts, or create figures for optimization algorithms and tuning experiments.
+description: Plot mathematical functions, geometric sets, iteration paths, convergence and tuning data with explicit domains and scales.
 ---
 
 
@@ -19,6 +19,18 @@ Generates SVG plots for convergence and tuning results.
 For end-to-end computational math research-code reproduction workflows, this Skill should be selected by `computational_math_reproduction_workflow_skill` rather than used as the first entrypoint.
 
 ## Scripts
+
+### mathematical-visualization
+
+Record the function, domain, units, scale and sampling rule. Split curves at singularities, use equal axis units for Euclidean geometry and keep iteration order. Check extrema and invariants analytically. Identify samples outside the viewport. Do not infer convergence from an image. For measured data preserve source rows and distinguish missing, censored and zero values.
+
+> Plot the level sets of (x²+4y²)/2 and overlay eight gradient steps from (2,1) at h=0.4.
+
+Run `python3 skills/visualization_skill/scripts/level_path.py path.svg` from the public package with NumPy and Matplotlib. The y coordinate alternates in sign. Energy decreases at every step. At h=0.5 the y amplitude stays constant. The script checks both cases.
+
+> 绘制 (x²+4y²)/2 的等高线，从 (2,1) 出发叠加步长 0.4 的八步梯度下降轨迹。
+
+在公开包目录运行上面的命令。纵坐标交替变号，能量逐步下降。步长改为 0.5 后纵坐标绝对值保持不变，不能据此宣称迭代收敛。
 
 ### convergence_plotter
 Input: `--convergence-csv <path>`. Output: SVG files under `figures/`

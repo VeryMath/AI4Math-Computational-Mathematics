@@ -1,6 +1,6 @@
 ---
 name: scientific-computing-reproduction
-description: Use when reproducing, deploying, diagnosing, tuning, visualizing, or reporting computational math research code with a coding agent
+description: Use when reproducing, diagnosing or tuning scientific code, plotting mathematical functions, level sets or iteration paths, or reporting computational experiments.
 ---
 
 
@@ -17,6 +17,8 @@ If `pinned=true`, use that version and keep it unchanged; repeat this check when
 This repository is a Skill-first computational math reproduction and tuning skill pack for coding agents. This file is a compatibility entrypoint for the shared Skill layer.
 
 ## Entry Point
+
+For mathematical-visualization open [the visualization module](skills/visualization_skill/SKILL.md) directly. Preserve the domain, plotting data and axis units.
 
 Start end-to-end work from:
 

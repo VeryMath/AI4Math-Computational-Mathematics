@@ -2,6 +2,8 @@
 
 Chinese guide: [README.zh-CN.md](README.zh-CN.md)
 
+For functions and iteration paths, see the [level-set and trajectory example](skills/visualization_skill/SKILL.md).
+
 `scientific-computing-reproduction` helps a coding agent reproduce and inspect computational mathematics research code.
 
 ## When To Use It

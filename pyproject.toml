@@ -11,6 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["jsonschema>=4.23", "pytest>=8.0"]
+numerics = ["numpy>=1.23", "scipy>=1.10", "matplotlib>=3.7"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

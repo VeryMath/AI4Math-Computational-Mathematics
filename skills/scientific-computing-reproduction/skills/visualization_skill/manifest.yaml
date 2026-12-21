@@ -2,7 +2,7 @@ schema_version: 1
 name: visualization_skill
 version: 0.1.0
 scope: computational-math
-description: Create convergence, residual, and tuning figures from available computational math experiment metrics.
+description: Plot convergence and tuning data, functions, level sets and iteration paths.
 entrypoint: SKILL.md
 requires_env:
   conda: ai4math
