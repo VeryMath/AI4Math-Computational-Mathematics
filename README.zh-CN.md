@@ -7,7 +7,7 @@
 [English](README.md) · [贡献者](CONTRIBUTORS.md) · [技能包](#技能包) · [安装](#安装) · [快速开始](#快速开始) · [安全边界](#安全边界)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-3-2ea44f)
+![skills](https://img.shields.io/badge/skills-6-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -18,6 +18,7 @@
 </p>
 
 ## 更新记录
+- **2026-12-21** — 新增算法翻译、数值线性代数、微分方程求解和[迭代轨迹绘制](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md)。
 
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 
@@ -31,6 +32,9 @@
 
 | 包 | 适用任务 | 入口 |
 | --- | --- | --- |
+| [algorithm-to-code](skills/algorithm-to-code/) | 将算法公式转为程序并逐步核对 | [ISTA](skills/algorithm-to-code/README.zh-CN.md) |
+| [numerical-linear-algebra](skills/numerical-linear-algebra/) | 检查数值秩、误差与解的敏感性 | [奇异值分解](skills/numerical-linear-algebra/README.zh-CN.md) |
+| [pde-solver](skills/pde-solver/) | 在加密网格上核对离散误差 | [Poisson 方程](skills/pde-solver/README.zh-CN.md) |
 | [`invariant-computation`](skills/invariant-computation/) | 选择、执行和验证代数、拓扑、几何、TDA 与 certified numerical invariant 计算路线。 | [`README`](skills/invariant-computation/README.md) · [`SKILL`](skills/invariant-computation/SKILL.md) |
 | [`least-squares`](skills/least-squares/) | 线性、多项式、非线性、正则化、约束和贝叶斯最小二乘建模。 | [`README`](skills/least-squares/README.md) · [`SKILL`](skills/least-squares/SKILL.md) |
 | [`scientific-computing-reproduction`](skills/scientific-computing-reproduction/) | 计算数学科研代码复现、失败诊断、调参、可视化和证据化报告。 | [`README`](skills/scientific-computing-reproduction/README.md) · [`SKILL`](skills/scientific-computing-reproduction/SKILL.md) |
@@ -45,6 +49,9 @@
 仓库：https://github.com/VeryMath/AI4Math-Computational-Mathematics.git
 分支：main
 Skill 路径：
+- skills/algorithm-to-code
+- skills/numerical-linear-algebra
+- skills/pde-solver
 - skills/invariant-computation
 - skills/least-squares
 - skills/scientific-computing-reproduction
@@ -64,6 +71,9 @@ Codex 风格本地 discovery 的手工 fallback：
 git clone https://github.com/VeryMath/AI4Math-Computational-Mathematics.git
 cd AI4Math-Computational-Mathematics
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/algorithm-to-code" ~/.codex/skills/algorithm-to-code
+ln -s "$PWD/skills/numerical-linear-algebra" ~/.codex/skills/numerical-linear-algebra
+ln -s "$PWD/skills/pde-solver" ~/.codex/skills/pde-solver
 ln -s "$PWD/skills/invariant-computation" ~/.codex/skills/invariant-computation
 ln -s "$PWD/skills/least-squares" ~/.codex/skills/least-squares
 ln -s "$PWD/skills/scientific-computing-reproduction" ~/.codex/skills/scientific-computing-reproduction
@@ -100,16 +110,9 @@ skills/scientific-computing-reproduction/SKILL.md
 
 ## 仓库结构
 
-```text
-AI4Math-Computational-Mathematics/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-└── skills/
-    ├── invariant-computation/
-    ├── least-squares/
-    └── scientific-computing-reproduction/
-```
+在测试环境中安装 requirements-numerics.txt 所列依赖。运行 `python -m unittest discover -s tests -p test_numerical_examples.py` 验证数值示例。MATLAB 验证方式见[算法翻译](skills/algorithm-to-code/README.zh-CN.md)。
+
+[仓库入口](SKILL.md)按任务选择[技能包](skills/)。链接入口时保留完整仓库，在[版本清单](scripts/skill-version.json)中查看源文件和共享依赖。
 
 包内 examples 只作为公开示例。计算输出、环境缓存和大型生成物不要提交，除非已经明确整理成公开示例。
 

@@ -2,6 +2,8 @@
 
 [English README](README.md)
 
+绘制数学函数和迭代轨迹时，参见[等高线与迭代示例](skills/visualization_skill/SKILL.md)。
+
 `scientific-computing-reproduction` 帮助 coding agent 复现和检查计算数学科研代码。
 
 ## 适合什么任务
