@@ -1,7 +1,24 @@
 {
   "repository": "VeryMath/AI4Math-Computational-Mathematics",
   "ref": "main",
+  "schema_version": 2,
+  "packages": {
+    "skills/example-lab": {"id":"example-lab","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","change":"New family construction and distinguishing examples.","checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+    "skills/model-formulation": {"id":"model-formulation","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","change":"New observation design and identifiability checks.","checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+    "skills/statistical-inference": {"id":"statistical-inference","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","change":"New unit-level inference and sensitivity checks.","checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+    "skills/certified-computation": {"id":"certified-computation","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","change":"New exact enclosure and certificate checks.","checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+    "skills/algorithm-to-code": {"id":"algorithm-to-code","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Record the ISTA reference translation.","checks":["python skills/algorithm-to-code/scripts/ista.py"]},
+    "skills/numerical-linear-algebra": {"id":"numerical-linear-algebra","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","change":"Separate conditioning, rounding and residuals.","checks":["python skills/numerical-linear-algebra/scripts/diagnose.py","python skills/numerical-linear-algebra/scripts/perturbation.py"]},
+    "skills/pde-solver": {"id":"pde-solver","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","change":"Separate discretization and algebraic error checks.","checks":["python skills/pde-solver/scripts/poisson.py","python skills/pde-solver/scripts/heat_budget.py"]},
+    "skills/invariant-computation": {"id":"invariant-computation","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register invariant summaries.","checks":["python -m unittest discover -s tests -p test_invariant_summary_schema.py"]},
+    "skills/least-squares": {"id":"least-squares","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register the least-squares workflow. Recheck the selected data and fit separately.","checks":[]},
+    "skills/scientific-computing-reproduction": {"id":"scientific-computing-reproduction","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Group internal reproduction modules under one release. The included test checks trajectory data only.","checks":["python -m unittest discover -s tests -p test_numerical_examples.py -k test_level_path"]}
+  },
   "skills": {
+    "skills/example-lab/SKILL.md": "skills/example-lab",
+    "skills/model-formulation/SKILL.md": "skills/model-formulation",
+    "skills/statistical-inference/SKILL.md": "skills/statistical-inference",
+    "skills/certified-computation/SKILL.md": "skills/certified-computation",
     "SKILL.md": ".",
     "skills/algorithm-to-code/SKILL.md": "skills/algorithm-to-code",
     "skills/numerical-linear-algebra/SKILL.md": "skills/numerical-linear-algebra",

@@ -8,7 +8,7 @@ mathematical invariant computation.
 [中文说明](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Skill packages](#skill-packages) · [Installation](#installation) · [Quick start](#quick-start) · [Security model](#security-and-scope)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-6-2ea44f)
+![skills](https://img.shields.io/badge/skills-10-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -19,6 +19,8 @@ mathematical invariant computation.
 </p>
 
 ## Changelog
+- **2026-12-27** — Index concentrations, rate measurements, repeated observations and sample-size terminology.
+- **2026-12-27** — Add bilingual task discovery, individual preview versions, dependency-aware change reports and offline checks. See the [task catalog](scripts/skill-catalog.json) and [method versions](scripts/skill-version.json).
 - **2026-12-21** — Add algorithm translation, numerical linear algebra, PDE verification and [trajectory plots](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md).
 
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
@@ -36,6 +38,10 @@ task.
 
 | Package | Use it for | Start here |
 | --- | --- | --- |
+| [example-lab](skills/example-lab/) | Explore positive, negative and boundary cases | [Hamilton cycles](skills/example-lab/README.md) |
+| [model-formulation](skills/model-formulation/) | Decide which parameters observations identify | [Decay](skills/model-formulation/README.md) |
+| [statistical-inference](skills/statistical-inference/) | Check sampling units and defensible inferences | [Paired observations](skills/statistical-inference/README.md) |
+| [certified-computation](skills/certified-computation/) | Prepare and verify rational bounds | [Enclose √2](skills/certified-computation/README.md) |
 | [algorithm-to-code](skills/algorithm-to-code/) | Translate update equations and compare traces | [ISTA](skills/algorithm-to-code/README.md) |
 | [numerical-linear-algebra](skills/numerical-linear-algebra/) | Estimate numerical rank and solution sensitivity | [SVD](skills/numerical-linear-algebra/README.md) |
 | [pde-solver](skills/pde-solver/) | Verify discretizations under refinement | [Poisson](skills/pde-solver/README.md) |
@@ -53,6 +59,10 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Computational-Mathematics.git
 Branch: main
 Skill paths:
+- skills/example-lab
+- skills/model-formulation
+- skills/statistical-inference
+- skills/certified-computation
 - skills/algorithm-to-code
 - skills/numerical-linear-algebra
 - skills/pde-solver
@@ -75,6 +85,10 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Computational-Mathematics.git
 cd AI4Math-Computational-Mathematics
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/example-lab" ~/.codex/skills/example-lab
+ln -s "$PWD/skills/model-formulation" ~/.codex/skills/model-formulation
+ln -s "$PWD/skills/statistical-inference" ~/.codex/skills/statistical-inference
+ln -s "$PWD/skills/certified-computation" ~/.codex/skills/certified-computation
 ln -s "$PWD/skills/algorithm-to-code" ~/.codex/skills/algorithm-to-code
 ln -s "$PWD/skills/numerical-linear-algebra" ~/.codex/skills/numerical-linear-algebra
 ln -s "$PWD/skills/pde-solver" ~/.codex/skills/pde-solver
@@ -135,6 +149,18 @@ examples should be source-attributed and safe to redistribute.
 
 
 ## Skill Version Check Protocol
+
+Run `python3 scripts/check_skill_version.py --batch --offline` for a local inventory. Omit
+`--offline` to compare with the configured upstream once per repository. To compare two
+commits locally, use `python3 scripts/check_skill_version.py --report --base HEAD^1`.
+Catalog changes alone keep the selected method. Verify protocol, method and dependency
+changes separately. The [project version tool](https://github.com/VeryMath/AI4Math-MathTool)
+supports isolated trials, exact project selections and task-specific restoration. Preview
+entries require explicit selection. Each check lists its command. The trial record stores execution evidence.
+
+For Co-Math, run `co-math skill-source add --repo /path/to/this/checkout` in the research
+project and then `co-math suggest-skills --query "your research question"`. Direct use of a
+package remains independent of Co-Math.
 
 Codex, OpenCode, and other coding agents follow the version-check instructions in `SKILL.md` and run the shared checker on first use of a Skill in each research task. No Skillshare installation, agent plugin, or native hook configuration is required. This instruction-based protocol does not guarantee host-enforced invocation; report a version check only when the checker returns a result.
 

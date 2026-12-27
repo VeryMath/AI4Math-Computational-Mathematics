@@ -18,6 +18,11 @@ Use this repository as a routing layer for computational mathematics workflows.
 
 ## Packages
 
+- [example-lab](skills/example-lab/SKILL.md) for families of examples, superfluous hypotheses and boundary cases.
+- [model-formulation](skills/model-formulation/SKILL.md) for observables, competing mechanisms and identifiability.
+- [statistical-inference](skills/statistical-inference/SKILL.md) for sampling units and scope of statistical inference.
+- [certified-computation](skills/certified-computation/SKILL.md) for exact bounds with a separately checkable certificate.
+
 - [algorithm-to-code](skills/algorithm-to-code/SKILL.md) for translating update equations and verifying traces.
 - [numerical-linear-algebra](skills/numerical-linear-algebra/SKILL.md) for matrix diagnostics.
 - [pde-solver](skills/pde-solver/SKILL.md) for PDE discretization and mesh checks.
