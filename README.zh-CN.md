@@ -18,6 +18,7 @@
 </p>
 
 ## 更新记录
+- **2026-12-27** — 补充浓度、反应速率、重复观测和样本量等跨方向检索词。
 - **2026-12-27** — 增加双语任务检索、独立预览版本、依赖变化报告和离线检查，详见[任务目录](scripts/skill-catalog.json)和[方法版本](scripts/skill-version.json)。
 - **2026-12-21** — 新增算法翻译、数值线性代数、微分方程求解和[迭代轨迹绘制](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md)。
 

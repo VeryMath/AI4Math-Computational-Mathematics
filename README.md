@@ -19,6 +19,7 @@ mathematical invariant computation.
 </p>
 
 ## Changelog
+- **2026-12-27** — Index concentrations, rate measurements, repeated observations and sample-size terminology.
 - **2026-12-27** — Add bilingual task discovery, individual preview versions, dependency-aware change reports and offline checks. See the [task catalog](scripts/skill-catalog.json) and [method versions](scripts/skill-version.json).
 - **2026-12-21** — Add algorithm translation, numerical linear algebra, PDE verification and [trajectory plots](skills/scientific-computing-reproduction/skills/visualization_skill/SKILL.md).
 
